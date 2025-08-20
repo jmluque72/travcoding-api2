@@ -1,0 +1,136 @@
+[
+  {
+    "propertyId": 1234567,
+    "name": "Test Hotel Barcelona",
+    "countryCode": "ES",
+    "cityName": "Barcelona",
+    "lat": 41.3851,
+    "lng": 2.1734,
+    "zipCode": "08001",
+    "starRating": 4,
+    "phone": "+34 93 123 4567",
+    "address": "Carrer de la Rambla, 123",
+    "reviews": 4.5,
+    "reviewsCount": 150,
+    "thumb": "https://example.com/hotel1.jpg",
+    "amenities": [
+      {
+        "categoryName": "general",
+        "amenityName": "WiFi gratis",
+        "amenityId": "wifi"
+      },
+      {
+        "categoryName": "general",
+        "amenityName": "Piscina",
+        "amenityId": "pool"
+      }
+    ],
+    "details": {
+      "checkin": {
+        "beginTime": "15:00",
+        "endTime": "23:00",
+        "instructions": "Check-in instructions",
+        "specialInstructions": "Special instructions",
+        "minAge": 18
+      },
+      "checkout": {
+        "time": "11:00"
+      },
+      "descriptions": {
+        "amenities": "Hotel amenities description",
+        "businessAmenities": "Business amenities",
+        "rooms": "Room descriptions",
+        "attractions": "Nearby attractions",
+        "location": "Location description",
+        "headline": "Hotel headline"
+      },
+      "guestRatings": {
+        "count": 150,
+        "overall": "4.5",
+        "cleanliness": "4.6",
+        "service": "4.4",
+        "comfort": "4.5",
+        "condition": "4.3",
+        "neighborhood": "4.7",
+        "amenities": "4.2",
+        "recommendationPercent": "92.5"
+      }
+    },
+    "rooms": [
+      {
+        "propertyRoomId": 1,
+        "roomId": "room123",
+        "name": "Habitación Doble",
+        "description": "Habitación doble con baño privado"
+      }
+    ],
+    "direct": false
+  },
+  {
+    "propertyId": 1234568,
+    "name": "Test Hotel Madrid",
+    "countryCode": "ES",
+    "cityName": "Madrid",
+    "lat": 40.4168,
+    "lng": -3.7038,
+    "zipCode": "28001",
+    "starRating": 5,
+    "phone": "+34 91 123 4567",
+    "address": "Calle Gran Vía, 456",
+    "reviews": 4.8,
+    "reviewsCount": 200,
+    "thumb": "https://example.com/hotel2.jpg",
+    "amenities": [
+      {
+        "categoryName": "general",
+        "amenityName": "WiFi gratis",
+        "amenityId": "wifi"
+      },
+      {
+        "categoryName": "general",
+        "amenityName": "Gimnasio",
+        "amenityId": "gym"
+      }
+    ],
+    "details": {
+      "checkin": {
+        "beginTime": "14:00",
+        "endTime": "24:00",
+        "instructions": "Check-in instructions",
+        "specialInstructions": "Special instructions",
+        "minAge": 18
+      },
+      "checkout": {
+        "time": "12:00"
+      },
+      "descriptions": {
+        "amenities": "Hotel amenities description",
+        "businessAmenities": "Business amenities",
+        "rooms": "Room descriptions",
+        "attractions": "Nearby attractions",
+        "location": "Location description",
+        "headline": "Hotel headline"
+      },
+      "guestRatings": {
+        "count": 200,
+        "overall": "4.8",
+        "cleanliness": "4.9",
+        "service": "4.7",
+        "comfort": "4.8",
+        "condition": "4.6",
+        "neighborhood": "4.9",
+        "amenities": "4.5",
+        "recommendationPercent": "95.2"
+      }
+    },
+    "rooms": [
+      {
+        "propertyRoomId": 1,
+        "roomId": "room456",
+        "name": "Suite Ejecutiva",
+        "description": "Suite ejecutiva con vistas a la ciudad"
+      }
+    ],
+    "direct": true
+  }
+]

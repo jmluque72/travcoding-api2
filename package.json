@@ -1,0 +1,40 @@
+{
+  "name": "api2",
+  "version": "1.0.0",
+  "description": "API REST con Express, Node.js y MongoDB para autenticación y gestión de usuarios",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "load-sample": "node src/utils/loadSampleData.js",
+    "load-places": "node src/utils/loadSamplePlaces.js",
+    "create-admin": "node src/utils/createAdmin.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github-personal:jmluque72/travcoding-api2.git"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "authentication",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.3",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
