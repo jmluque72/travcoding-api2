@@ -4,7 +4,33 @@ const mongoose = require('mongoose');
 const amenitySchema = new mongoose.Schema({
   categoryName: { type: String, required: true },
   amenityName: { type: String, required: true },
-  amenityId: { type: String, required: true }
+  amenityId: { type: String, required: true },
+  description: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  isActive: { type: Boolean, default: true }
+});
+
+// Review Schema
+const reviewSchema = new mongoose.Schema({
+  reviewId: { type: String, required: true },
+  guestName: { type: String, required: true },
+  rating: { type: Number, required: true, min: 1, max: 5 },
+  title: { type: String, required: true },
+  content: { type: String, required: true },
+  reviewDate: { type: Date, required: true },
+  language: { type: String, default: 'en' },
+  verified: { type: Boolean, default: false },
+  helpful: { type: Number, default: 0 },
+  categories: {
+    cleanliness: { type: Number, min: 1, max: 5 },
+    service: { type: Number, min: 1, max: 5 },
+    comfort: { type: Number, min: 1, max: 5 },
+    condition: { type: Number, min: 1, max: 5 },
+    neighborhood: { type: Number, min: 1, max: 5 },
+    amenities: { type: Number, min: 1, max: 5 }
+  },
+  tags: [String],
+  isActive: { type: Boolean, default: true }
 });
 
 // Check-in Schema
@@ -169,6 +195,7 @@ const propertySchema = new mongoose.Schema({
   amenities: [amenitySchema],
   details: detailsSchema,
   rooms: [roomSchema],
+  detailedReviews: [reviewSchema],
   direct: {
     type: Boolean,
     default: false

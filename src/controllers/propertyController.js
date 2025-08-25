@@ -368,6 +368,208 @@ const getPropertyStats = async (req, res) => {
   }
 };
 
+// @desc    Get property amenities
+// @route   GET /api/properties/:id/amenities
+// @access  Public
+const getPropertyAmenities = async (req, res) => {
+  try {
+    const property = await Property.findOne({ propertyId: req.params.id });
+    
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found' });
+    }
+
+    res.json(property.amenities || []);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// @desc    Add amenity to property
+// @route   POST /api/properties/:id/amenities
+// @access  Private
+const addPropertyAmenity = async (req, res) => {
+  try {
+    const property = await Property.findOne({ propertyId: req.params.id });
+    
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found' });
+    }
+
+    const amenityData = req.body;
+    
+    // Check if amenity already exists
+    const existingAmenity = property.amenities.find(a => a.amenityId === amenityData.amenityId);
+    if (existingAmenity) {
+      return res.status(400).json({ message: 'Amenity already exists in this property' });
+    }
+
+    property.amenities.push(amenityData);
+    await property.save();
+
+    res.status(201).json(property.amenities[property.amenities.length - 1]);
+  } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: 'Validation error', error: error.message });
+    }
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// @desc    Update property amenity
+// @route   PUT /api/properties/:id/amenities/:amenityId
+// @access  Private
+const updatePropertyAmenity = async (req, res) => {
+  try {
+    const property = await Property.findOne({ propertyId: req.params.id });
+    
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found' });
+    }
+
+    const amenityIndex = property.amenities.findIndex(a => a.amenityId === req.params.amenityId);
+    if (amenityIndex === -1) {
+      return res.status(404).json({ message: 'Amenity not found' });
+    }
+
+    Object.assign(property.amenities[amenityIndex], req.body);
+    await property.save();
+
+    res.json(property.amenities[amenityIndex]);
+  } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: 'Validation error', error: error.message });
+    }
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// @desc    Delete property amenity
+// @route   DELETE /api/properties/:id/amenities/:amenityId
+// @access  Private
+const deletePropertyAmenity = async (req, res) => {
+  try {
+    const property = await Property.findOne({ propertyId: req.params.id });
+    
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found' });
+    }
+
+    const amenityIndex = property.amenities.findIndex(a => a.amenityId === req.params.amenityId);
+    if (amenityIndex === -1) {
+      return res.status(404).json({ message: 'Amenity not found' });
+    }
+
+    property.amenities.splice(amenityIndex, 1);
+    await property.save();
+
+    res.json({ message: 'Amenity removed from property' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// @desc    Get property reviews
+// @route   GET /api/properties/:id/reviews
+// @access  Public
+const getPropertyReviews = async (req, res) => {
+  try {
+    const property = await Property.findOne({ propertyId: req.params.id });
+    
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found' });
+    }
+
+    res.json(property.detailedReviews || []);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// @desc    Add review to property
+// @route   POST /api/properties/:id/reviews
+// @access  Private
+const addPropertyReview = async (req, res) => {
+  try {
+    const property = await Property.findOne({ propertyId: req.params.id });
+    
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found' });
+    }
+
+    const reviewData = req.body;
+    
+    // Check if review already exists
+    const existingReview = property.detailedReviews.find(r => r.reviewId === reviewData.reviewId);
+    if (existingReview) {
+      return res.status(400).json({ message: 'Review already exists in this property' });
+    }
+
+    property.detailedReviews.push(reviewData);
+    await property.save();
+
+    res.status(201).json(property.detailedReviews[property.detailedReviews.length - 1]);
+  } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: 'Validation error', error: error.message });
+    }
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// @desc    Update property review
+// @route   PUT /api/properties/:id/reviews/:reviewId
+// @access  Private
+const updatePropertyReview = async (req, res) => {
+  try {
+    const property = await Property.findOne({ propertyId: req.params.id });
+    
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found' });
+    }
+
+    const reviewIndex = property.detailedReviews.findIndex(r => r.reviewId === req.params.reviewId);
+    if (reviewIndex === -1) {
+      return res.status(404).json({ message: 'Review not found' });
+    }
+
+    Object.assign(property.detailedReviews[reviewIndex], req.body);
+    await property.save();
+
+    res.json(property.detailedReviews[reviewIndex]);
+  } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: 'Validation error', error: error.message });
+    }
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+// @desc    Delete property review
+// @route   DELETE /api/properties/:id/reviews/:reviewId
+// @access  Private
+const deletePropertyReview = async (req, res) => {
+  try {
+    const property = await Property.findOne({ propertyId: req.params.id });
+    
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found' });
+    }
+
+    const reviewIndex = property.detailedReviews.findIndex(r => r.reviewId === req.params.reviewId);
+    if (reviewIndex === -1) {
+      return res.status(404).json({ message: 'Review not found' });
+    }
+
+    property.detailedReviews.splice(reviewIndex, 1);
+    await property.save();
+
+    res.json({ message: 'Review removed from property' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
 module.exports = {
   getProperties,
   getProperty,
@@ -378,5 +580,13 @@ module.exports = {
   getPropertiesByRating,
   bulkCreateProperties,
   bulkCreatePropertiesFromUrl,
-  getPropertyStats
+  getPropertyStats,
+  getPropertyAmenities,
+  addPropertyAmenity,
+  updatePropertyAmenity,
+  deletePropertyAmenity,
+  getPropertyReviews,
+  addPropertyReview,
+  updatePropertyReview,
+  deletePropertyReview
 };
